@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muffaddal Hussain | Design Portfolio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #2a2162;
+            --card-glass: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --accent-color: #e60000;
+        }
+
+        body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #0f172a; /* Fallback dark blue */
+    background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.98)), 
+                      url('bg-portfolio.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+        /* Glassmorphism Navbar */
+        .navbar-custom {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 120px 0 60px 0;
+            background: radial-gradient(circle at 90% 10%, rgba(30, 41, 59, 0.5) 0%, transparent 40%);
+        }
+
+        /* Filter Buttons */
+        .filter-btn {
+            background: var(--card-glass);
+            color: #94a3b8;
+            border: 1px solid var(--border-glass);
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #ffffff;
+            color: var(--bg-dark);
+            border-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Portfolio Grid Items */
+        .portfolio-item {
+            display: block;
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-card {
+            position: relative;
+            background: var(--card-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        /* Hover Overlay */
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.4) 100%);
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .portfolio-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .tag-badge {
+            font-size: 0.75rem;
+            background: rgb(255, 255, 255);
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-glass);
+            background: rgba(15, 23, 42, 0.6);
+        }
+
+        /* Additional About & Skills Style rules */
+        .about-image-wrapper {
+            background: var(--card-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            backdrop-filter: blur(8px);
+        }
+        
+        .skill-card {
+            background: var(--card-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-icon i {
+            color: #ffffff;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon i {
+            opacity: 1;
+            color: #f1c40f; /* Subtle elegant amber highlight on focus */
+        }
+
+        /* Creative Glow Button Styling */
+.btn-creative-explore {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-decoration: none;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(8px);
+}
+
+.btn-creative-explore:hover {
+    color: #0f172a;
+    background: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+}
+
+/* Arrow Animation */
+.btn-creative-explore .arrow-icon {
+    transition: transform 0.3s ease;
+}
+
+.btn-creative-explore:hover .arrow-icon {
+    transform: translateX(6px);
+}
+
+/* Subtle background aura pulse */
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.08); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+.animate-glow {
+    animation: pulseGlow 2s infinite;
+}
+/* Forces uniform aspect ratio for all portfolio item containers */
+.portfolio-card .image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 75%; /* This sets a beautiful 4:3 landscape ratio. Use 100% for perfectly square blocks */
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Forces the actual image to fill the uniform wrapper completely without stretching distortion */
+.portfolio-card .image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Crops the image smartly from the center so it doesn't warp */
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* Forces a perfect 1:1 Instagram Square aspect ratio for every single block */
+.portfolio-card .image-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* Perfect 1:1 Square Grid Ratio */
+    overflow: hidden;
+    background-color: rgba(15, 23, 42, 0.5);
+}
+
+/* Perfect central clipping mask for your graphics */
+.portfolio-card .image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Functions exactly like an Illustrator clipping mask */
+    object-position: center;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Extra grid alignment polish */
+.portfolio-item {
+    margin-bottom: 0px; /* Relies strictly on Bootstrap's structural g-4 spacing */
+}
+
+/* Forces a uniform vertical portrait aspect ratio specifically for standees/banners */
+.portfolio-card .standee-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 140%; /* Perfect portrait banner ratio to prevent vertical cutoff */
+    overflow: hidden;
+    background-color: rgba(15, 23, 42, 0.5);
+}
+
+/* Central clipping mask for the portrait layouts */
+.portfolio-card .standee-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Keeps it perfectly proportioned and centered */
+    object-position: center;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Contact Section Premium Styling */
+.contact-icon-box {
+    width: 48px;
+    height: 48px;
+    background: var(--card-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f1c40f; /* Elegant Gold Accent Color */
+    font-size: 1.1rem;
+}
+
+.availability-badge {
+    background: rgba(46, 204, 113, 0.08);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+/* Green pulsing circle animation */
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+    animation: dotPulse 1.8s infinite;
+}
+
+@keyframes dotPulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+/* Glassmorphism Form Container */
+.contact-form-card {
+    background: var(--card-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Premium Frameless Form Fields */
+.form-group-custom {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-control-custom {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.form-control-custom:focus {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+    outline: none;
+    color: #ffffff;
+}
+
+.form-control-custom::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.form-label {
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+/* Thumbnail Hover Styling */
+.thumbnail-hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(7, 9, 14, 0.4);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Reveals overlay prompt when hovering over the image */
+.full-case-wrapper:hover .thumbnail-hover-overlay {
+    opacity: 1;
+}
+
+.full-case-wrapper img {
+    transition: transform 0.4s ease;
+}
+
+.full-case-wrapper:hover img {
+    transform: scale(1.02); /* Gentle zoom effect */
+}
+
+
+/* Container for photo + overlay */
+.profile-img-wrapper {
+    position: relative;
+    display: inline-block;
+    padding: 6px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden; /* Keeps overlay inside rounded corners */
+    transition: all 0.4s ease;
+}
+
+.profile-img-wrapper img {
+    display: block;
+    width: 100%;
+    border-radius: 18px;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Color Shift & Neon Glow Effects on Hover */
+.profile-img-wrapper::before,
+.profile-img-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 4px;
+    background: linear-gradient(45deg, #ff007f, #7928ca, #00dfd8, #0070f3, #ff007f);
+    background-size: 300% 300%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+}
+
+.profile-img-wrapper::before {
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+}
+
+.profile-img-wrapper::after {
+    filter: blur(15px);
+}
+
+/* Hover Overlay Text Box */
+.profile-hover-overlay {
+    position: absolute;
+    inset: 6px; /* Matches inner padding */
+    border-radius: 18px;
+    background: rgba(7, 9, 14, 0.75); /* Soft dark backdrop */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 3;
+    padding: 15px;
+}
+
+/* HOVER INTERACTIONS */
+.profile-img-wrapper:hover::before,
+.profile-img-wrapper:hover::after {
+    opacity: 1;
+    animation: rainbowShift 3s linear infinite;
+}
+
+.profile-img-wrapper:hover .profile-hover-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.profile-img-wrapper:hover img {
+    transform: scale(1.05); /* Gentle subtle zoom */
+}
+
+/* Gradient Keyframes */
+@keyframes rainbowShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+
+
+
+  
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold tracking-tight" href="#">MH <span class="text-white">| DESIGN</span></a>
+            <button class="navbar-toggler" type="text/custom" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link active" href="#work">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                     <h1 class="display-1 fw-bold mb-3"> P   O   R   T   F   O   L   I   O</h1>
+                    <h1 class="fs-5 fw-bold mb-3"> GRAPHIC & WEB DESIGNER</h1>
+                    <p class="text-white mb-5">Bringing ideas to life through striking brand identities, impactful digital marketing assets, and massive visual campaigns.</p>
+                    
+                    <!-- Interactive Collaboration Button -->
+           <div class="mt-4 pt-2">
+           <a href="#contact" class="btn-creative-explore animate-glow">
+            <span>Let's Create Together</span>
+           <i class="fa-solid fa-arrow-right-long ms-2 arrow-icon"></i>
+    </a>
+</div>
+                    
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Me Section -->
+    <section class="container py-5 mt-4" id="about">
+        <div class="row align-items-center g-5">
+  
+            <div class="col-lg-7">
+                <span class="text-uppercase tracking-wider small text-white50" style="letter-spacing: 2px;">HELLO!</span>
+                <h2 class="display-5 fw-bold mt-2 mb-4">ABOUT ME</h2>
+                <p class=" leading-relaxed text-white">
+                    I am a creative and enthusiastic Graphic and Web Designer with a strong passion for design and visual communication. As a fresher, I am eager to learn, grow, and gain professional experience in the design industry. I have knowledge of Adobe Photoshop, Illustrator, InDesign, HTML, CSS, JavaScript, and Bootstrap. I enjoy creating logos, brand identities, social media designs, posters, brochures, packaging designs, and web layouts. Currently pursuing a BBA, I am a quick learner, detail-oriented, and passionate about creating creative and visually appealing designs.
+ 
+                </p>
+                
+                <div class="mt-4 pt-2">
+                    <a href="#work" class="btn btn-outline-light rounded-pill px-4 py-2 me-3">View My Work</a>
+                    <a href="#contact" class="btn btn-light rounded-pill px-4 py-2 text-dark">Get In Touch</a>
+                </div>
+            </div>
+            <!-- Right Side: Profile Photo -->
+            <div class="col-lg-5 text-center text-lg-end">
+                <div class="profile-img-wrapper">
+    <!-- Your Profile Photo -->
+    <img src="my photo.jpeg" class="img-fluid" alt="Muffaddal Hussain">
+    
+    <!-- Hover Text Overlay -->
+    <div class="profile-hover-overlay">
+        <h4 class="fw-bold m-0 text-white">Muffaddal Hussain</h4>
+        <span class="small text-warning">Graphic & Web Designer</span>
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="container opacity-25 my-5">
+
+    <!-- Skills Section -->
+    <section class="container py-5" id="skills">
+        <div class="text-center mb-5">
+            <span class="text-uppercase tracking-wider small text-white50" style="letter-spacing: 2px;">Expertise</span>
+            <h2 class="display-6 fw-bold mt-2">Core Creative Skills</h2>
+            <p class="max-w-md mx-auto text-white">A snapshot of the disciplines and design vectors I specialize in to elevate modern brands.</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <!-- Skill 1 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="skill-card text-center p-4">
+                    <div class="skill-icon mb-3"><i class="fa-solid fa-pen-nib fs-3"></i></div>
+                    <h5 class="fw-semibold mb-0">Logo Design</h5>
+                </div>
+            </div>
+            <!-- Skill 2 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="skill-card text-center p-4">
+                    <div class="skill-icon mb-3"><i class="fa-solid fa-copyright fs-3"></i></div>
+                    <h5 class="fw-semibold mb-0">Branding</h5>
+                </div>
+            </div>
+            <!-- Skill 3 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="skill-card text-center p-4">
+                    <div class="skill-icon mb-3"><i class="fa-solid fa-share-nodes fs-3"></i></div>
+                    <h5 class="fw-semibold mb-0">Social Media Design</h5>
+                </div>
+            </div>
+            <!-- Skill 4 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="skill-card text-center p-4">
+                    <div class="skill-icon mb-3"><i class="fa-solid fa-person-praying fs-3"></i></div>
+                    <h5 class="fw-semibold mb-0">Standee Design</h5>
+                </div>
+            </div>
+            <!-- Skill 5 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="skill-card text-center p-4">
+                    <div class="skill-icon mb-3"><i class="fa-solid fa-map fs-3"></i></div>
+                    <h5 class="fw-semibold mb-0">Billboard Design</h5>
+                </div>
+            </div>
+            <!-- Skill 6 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="skill-card text-center p-4">
+                    <div class="skill-icon mb-3"><i class="fa-solid fa-scroll fs-3"></i></div>
+                    <h5 class="fw-semibold mb-0">Poster Design</h5>
+                </div>
+            </div>
+            <!-- Skill 7 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="skill-card text-center p-4">
+                    <div class="skill-icon mb-3"><i class="fa-solid fa-book-open fs-3"></i></div>
+                    <h5 class="fw-semibold mb-0">Brochure Design</h5>
+                </div>
+            </div>
+            <!-- Skill 8 -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="skill-card text-center p-4">
+                    <div class="skill-icon mb-3"><i class="fa-solid fa-laptop-code fs-3"></i></div>
+                    <h5 class="fw-semibold mb-0">Web Design</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="container opacity-25 my-5">
+
+
+    <main class="container py-4" id="work">
+
+        <div class="text-center my-5">
+            <span class="text-uppercase tracking-wider small text-white-50" style="letter-spacing: 2px;">Showcase</span>
+            <h2 class="display-5 fw-bold mt-2">My Portfolio</h2>
+          
+<div class="d-flex flex-wrap justify-content-center gap-2 mt-4 mb-5 " id="filters">
+    <button class="filter-btn active" data-filter="all">All Projects</button>
+    <button class="filter-btn" data-filter="branding">Identity & Logo</button>
+    <button class="filter-btn" data-filter="social">Social Media</button>
+    <button class="filter-btn" data-filter="campaign">Large Format/Billboard</button>
+    <button class="filter-btn" data-filter="standee">Standee Design</button>
+    <button class="filter-btn" data-filter="poster">Ad Poster</button>
+    <button class="filter-btn" data-filter="wholebrand">Branding</button>
+</div>
+            <div class="mx-auto mt-3" style="width: 60px; height: 3px; background-color: #f1c40f; border-radius: 2px;"></div>
+        </div>
+        <div class="row g-4 mt-5" id="portfolio-grid">
+
+      <!-- Sweet Crumbs Bakery Project Card -->
+<div class="col-12 portfolio-item" data-category="wholebrand">
+    <div class="portfolio-card">
+        
+        <!-- 1. CLICKABLE THUMBNAIL IMAGE -->
+        <a href="sweet-crumbs.html" target="_blank" class="full-case-wrapper d-block position-relative overflow-hidden">
+            <img src="1 branding img.png" class="img-fluid w-100" alt="Sweet Crumbs Bakery Campaign Thumbnail">
+            <!-- Subtle Hover Overlay Hint -->
+            <div class="thumbnail-hover-overlay d-flex align-items-center justify-content-center">
+                <span class="btn btn-sm btn-light rounded-pill px-3 shadow">
+                    <i class="fa-solid fa-expand me-1"></i> Click to Open Full Case Study
+                </span>
+            </div>
+        </a>
+
+        <!-- 2. CARD CONTENT & BUTTON -->
+        <div class="portfolio-overlay p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <span class=" mb-2">Full Brand Campaign</span>
+                    <h3 class="fw-bold mb-1">Sweet Crumbs Bakery</h3>
+                    <p class=" small mb-0">Visual identity, color palette, typography, carousels, and packaging.</p>
+                </div>
+
+                <!-- CLICKABLE BUTTON -->
+                <a href="sweetcrumbs.html" target="_blank" class="btn btn-outline-warning fw-semibold rounded-pill px-4 py-2">
+                    <span>View Full Case Study</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-2 small"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+            
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="branding">
+    <div class="portfolio-card">
+        
+        <div class="image-wrapper">
+            <img src="sweet crumbs logo.png" alt="Project Title">
+        </div>
+        
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Identity & Logos</span>
+            <h4 class="fw-bold mb-1">Sweet Crumbs</h4>
+            <p class=" small mb-0">Charming visual identity layout.</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="branding">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="noie logo.png" alt="Project Title">
+        </div>
+        
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Identity & Logos</span>
+            <h4 class="fw-bold mb-1">NOIR ESSENCE</h4>
+            <p class=" small mb-0">Charming visual identity layout.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="branding">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="hussaini assso logo jpg (2).jpg" alt="Project Title">
+        </div>
+        
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Identity & Logos</span>
+            <h4 class="fw-bold mb-1">HUSSAINI ASSOCIATES</h4>
+            <p class=" small mb-0">Charming visual identity layout.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="branding">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="cafe logo (2).jpg" alt="Project Title">
+        </div>
+        
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Identity & Logos</span>
+            <h4 class="fw-bold mb-1">CAFE </h4>
+            <p class=" small mb-0">Charming visual identity layout.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="branding">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="chai milan logo.jpg" alt="Project Title">
+        </div>
+        
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Identity & Logos</span>
+            <h4 class="fw-bold mb-1">CHAI MILAN CAFE </h4>
+            <p class=" small mb-0">Charming visual identity layout.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="branding">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="HAKIMI.jpg" alt="Project Title">
+        </div>
+        
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Identity & Logos</span>
+            <h4 class="fw-bold mb-1">HAKIMI LIBAAS </h4>
+            <p class=" small mb-0">Charming visual identity layout.</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="social">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="apple watch social media post.png" alt="Apple Watch Ultra 2 Campaign">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Social Media</span>
+            <h4 class="fw-bold mb-1">Apple Watch Ultra 2</h4>
+            <p class=" small mb-0">High-impact dark aesthetic social layout.</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="social">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="hussaini asso social media post.png" alt="Corporate Marketing Ad">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Social Media</span>
+            <h4 class="fw-bold mb-1">Hussaini & Associates</h4>
+            <p class=" small mb-0">Clean corporate advertisement grid alignment.</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="social">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="social media design tropicona.jpg" alt="Tropicana Product Post">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Social Media</span>
+            <h4 class="fw-bold mb-1">Tropicana Premium</h4>
+            <p class=" small mb-0">Vibrant organic product presentation design.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="social">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="social media post.jpg" alt="Tropicana Product Post">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Social Media</span>
+            <h4 class="fw-bold mb-1">BAKERY SOCIAL MEDIA DESIGN</h4>
+            <p class=" small mb-0">Vibrant organic product presentation design.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="social">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="burger social media post.png" alt="Tropicana Product Post">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Social Media</span>
+            <h4 class="fw-bold mb-1">BURGER SOCIAL MEDIA</h4>
+            <p class=" small mb-0">Vibrant organic product presentation design.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="social">
+    <div class="portfolio-card">
+        <div class="image-wrapper">
+            <img src="nike social media post.png" alt="Tropicana Product Post">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Social Media</span>
+            <h4 class="fw-bold mb-1">NIKE</h4>
+            <p class=" small mb-0">Vibrant organic product presentation design.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Standee Project 1 -->
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="standee">
+    <div class="portfolio-card">
+        <!-- Using the standee-wrapper ensures all standees are identical vertical rectangles -->
+        <div class="standee-wrapper">
+            <img src="stande banner mockup chai milan.png" alt="Standee Presentation Design">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Standee Design</span>
+            <h4 class="fw-bold mb-1">CHAI MILAN</h4>
+            <p class=" small mb-0">Clean structural alignment for roll-up banners.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Standee Project 2 -->
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="standee">
+    <div class="portfolio-card">
+        <div class="standee-wrapper">
+            <img src="stande design mockup travel.png" alt="Corporate Standee Showcase">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Standee Design</span>
+            <h4 class="fw-bold mb-1">TRAVEL</h4>
+            <p class=" small mb-0">Premium promotional exhibition display layout.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="standee">
+    <div class="portfolio-card">
+        <div class="standee-wrapper">
+            <img src="standee design mockup home.png" alt="Corporate Standee Showcase">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Standee Design</span>
+            <h4 class="fw-bold mb-1">LUXURY VILLA</h4>
+            <p class=" small mb-0">Premium promotional exhibition display layout.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Billboard Project 1: Louis Vuitton -->
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="campaign">
+    <div class="portfolio-card">
+        <!-- billboard-wrapper locks all large format ads into the exact same wide size -->
+        <div class="billboard-wrapper">
+            <img src="mockup of bill board desgn SPECIAL SUMMER.png" alt="Louis Vuitton Summer Campaign">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Large Format / Billboard</span>
+            <h4 class="fw-bold mb-1">LV Summer Collection</h4>
+            <p class=" small mb-0">Premium minimal urban billboard display layout.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Billboard Project 2: Summer Fashion Sale -->
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="campaign">
+    <div class="portfolio-card">
+        <div class="billboard-wrapper">
+            <img src="smart phone bill board mockup.png" alt="Summer Fashion Sale Billboard">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Large Format / Billboard</span>
+            <h4 class="fw-bold mb-1">SMART PHONE</h4>
+            <p class=" small mb-0">High-impact color blocking configuration for roadside visibility.</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="campaign">
+    <div class="portfolio-card">
+        <div class="billboard-wrapper">
+            <img src="bill board mockup VL.png" alt="Summer Fashion Sale Billboard">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Large Format / Billboard</span>
+            <h4 class="fw-bold mb-1">louis vuitton</h4>
+            <p class=" small mb-0">High-impact color blocking configuration for roadside visibility.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Poster Project 1 -->
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="poster">
+    <div class="portfolio-card">
+        <!-- poster-wrapper locks all print layouts into the exact same frame dimensions -->
+        <div class="poster-wrapper">
+            <img src="poster 2.png" alt="Commercial Marketing Poster">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Ad Poster</span>
+            <h4 class="fw-bold mb-1">OPEN MIKE</h4>
+            <p class=" small mb-0">High-impact typography and print layout composition.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Poster Project 2 -->
+<div class="col-md-6 col-lg-4 portfolio-item" data-category="poster">
+    <div class="portfolio-card">
+        <div class="poster-wrapper">
+            <img src="open mike poster.png" alt="Event Promotion Poster">
+        </div>
+        <div class="portfolio-overlay">
+            <span class=" mb-2">Ad Poster</span>
+            <h4 class="fw-bold mb-1">Creative Showcase</h4>
+            <p class=" small mb-0">Bold visual structure designed for premium public display panels.</p>
+        </div>
+    </div>
+</div>
+
+
+
+            
+
+            
+
+            
+
+        </div>
+    </main>
+
+    <!-- Contact Section -->
+    <section class="container py-5 my-5" id="contact">
+        <div class="row g-5">
+            <!-- Left Side: Contact Details & Info -->
+            <div class="col-lg-5 d-flex flex-column justify-content-between">
+                <div>
+                    <span class="text-uppercase tracking-wider small text-white-50" style="letter-spacing: 2px;">Get In Touch</span>
+                    <h2 class="display-5 fw-bold mt-2 mb-4">Let's Build Something Brilliant</h2>
+                    <p class=" leading-relaxed mb-5">
+                        Have an upcoming project, a brand identity that needs a modern refresh, or a massive advertising campaign ready to launch? Drop a message, and let's bring your vision to life.
+                    </p>
+                </div>
+
+                <!-- Strategic Contact Info Cards -->
+                <div class="d-flex flex-column gap-4 mb-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="contact-icon-box">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <span class="text-white-50 small d-block">Email Me</span>
+                            <a href="hussainmuffaddal5@gmail.com" class="text-white text-decoration-none fw-semibold">hussainmuffaddal5@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="contact-icon-box">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <span class="text-white-50 small d-block">Call or WhatsApp</span>
+                            <a href="tel:+916300593162" class="text-white text-decoration-none fw-semibold">+91 6300593162</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="contact-icon-box">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <span class="text-white-50 small d-block">Location</span>
+                            <span class="text-white fw-semibold">Hussaini Alam, Hyderabad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Availability Pill -->
+                <div class="availability-badge d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mt-3 align-self-start">
+                    <span class="pulse-dot"></span>
+                    <span class="small fw-semibold text-white-50">Available for Freelance & Contract Projects</span>
+                </div>
+            </div>
+
+            <!-- Right Side: Luxury Glassmorphism Contact Form -->
+            <div class="col-lg-7">
+                <div class="contact-form-card p-4 p-md-5">
+                    <form action="#" method="POST">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label class="form-label small text-white-50 fw-semibold">Your Name</label>
+                                    <input type="text" class="form-control-custom" placeholder="John Doe" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group-custom">
+                                    <label class="form-label small text-white-50 fw-semibold">Email Address</label>
+                                    <input type="email" class="form-control-custom" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    <label class="form-label small text-white-50 fw-semibold">Subject</label>
+                                    <input type="text" class="form-control-custom" placeholder="Brand Design Project" required>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group-custom">
+                                    <label class="form-label small text-white-50 fw-semibold">Project Details</label>
+                                    <textarea class="form-control-custom" rows="5" placeholder="Tell me about your design needs, timeline, and project goals..." required></textarea>
+                                </div>
+                            </div>
+                            <div class="col-12 pt-2">
+                                <button type="submit" class="btn-creative-explore w-100 justify-content-center py-3">
+                                    <span>Send Message</span>
+                                    <i class="fa-solid fa-paper-plane ms-2 small"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area / Contact Anchor -->
+    <footer class="py-5 mt-5 text-center" id="contact">
+        <div class="container">
+            <p class="mb-2">Let's create something brilliant together.</p>
+            <div class="d-flex justify-content-center gap-3 fs-5 mb-3">
+                <a href="#" class="text-white50"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white50"><i class="fab fa-behance"></i></a>
+                <a href="#" class="text-white50"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="small mb-0">&copy; 2026. Handcrafted with precision.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Filtering Logic JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const filterButtons = document.querySelectorAll(".filter-btn");
+            const portfolioItems = document.querySelectorAll(".portfolio-item");
+
+            filterButtons.forEach(button => {
+                button.addEventListener("click", function () {
+                    // Update active link state
+                    filterButtons.forEach(btn => btn.classList.remove("active"));
+                    this.classList.add("active");
+
+                    const targetFilter = this.getAttribute("data-filter");
+
+                    portfolioItems.forEach(item => {
+                        const category = item.getAttribute("data-category");
+                        if (targetFilter === "all" || category === targetFilter) {
+                            item.style.display = "block";
+                            setTimeout(() => { item.style.opacity = "1"; }, 50);
+                        } else {
+                            item.style.opacity = "0";
+                            setTimeout(() => { item.style.display = "none"; }, 300);
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
